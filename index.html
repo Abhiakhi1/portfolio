@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhijeet Rajendra Takale | Software Engineer & LLM Agents Specialist</title>
+  <meta name="description" content="Portfolio of Abhijeet Rajendra Takale - B.Tech CSE (AI & ML) at VIT Pune. Specializing in LLM Agents, RAG Architectures, Python/Go Backends, and Graph Neural Networks.">
+  <meta name="keywords" content="Abhijeet Takale, Software Engineer, LLM Agents, RAG, Python, Go, PyTorch Geometric, VIT Pune, Portfolio">
+  <meta name="author" content="Abhijeet Rajendra Takale">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Abhijeet Rajendra Takale | Portfolio">
+  <meta property="og:description" content="Software Engineering | LLM Agents & RAG | Python Backends, SQL, APIs">
+  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+  <!-- Interactive Constellation Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 nav-blur transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo / Monogram (Humanized Personal Identity) -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center font-extrabold text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+            <span class="text-base tracking-tight">AT</span>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Abhijeet Takale</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">👋 Open to Work</span>
+            </div>
+            <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Software & AI Engineer • VIT Pune</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700 dark:text-slate-300">
+          <a href="#about" class="nav-link hover:text-indigo-400 transition-colors">About</a>
+          <a href="#stats-section" class="nav-link hover:text-indigo-400 transition-colors">Highlights</a>
+          <a href="#projects" class="nav-link hover:text-indigo-400 transition-colors">Projects</a>
+          <a href="#research" class="nav-link hover:text-indigo-400 transition-colors">Research</a>
+          <a href="#certifications" class="nav-link hover:text-indigo-400 transition-colors">Certifications</a>
+          <a href="#skills" class="nav-link hover:text-indigo-400 transition-colors">Skills</a>
+          <a href="#education" class="nav-link hover:text-indigo-400 transition-colors">Education</a>
+          <a href="#contact" class="nav-link hover:text-indigo-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="hidden md:flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:border-indigo-500 transition-all">
+            <i class="fas fa-sun text-base"></i>
+          </button>
+
+          <!-- Download Resume Button -->
+          <a href="assets/Abhijeet_Takale_Resume.pdf" download="Abhijeet_Takale_Resume.pdf" class="btn-primary text-xs py-2 px-4 shadow-sm">
+            <i class="fas fa-file-arrow-down"></i> Resume
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button id="theme-toggle-mobile" aria-label="Toggle Theme Mobile" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300">
+            <i class="fas fa-sun text-sm"></i>
+          </button>
+          <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white">
+            <i class="fas fa-bars text-lg"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 space-y-3 bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 backdrop-blur-xl">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#stats-section" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Highlights</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Research & Publications</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Certificates</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Technical Skills</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Education & Honors</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-base text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      <div class="pt-2">
+        <a href="assets/Abhijeet_Takale_Resume.pdf" download="Abhijeet_Takale_Resume.pdf" class="btn-primary w-full text-center py-2.5">
+          <i class="fas fa-file-arrow-down mr-2"></i> Download Full Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- ========================================================
+         HERO SECTION
+    ======================================================== -->
+    <section id="hero" class="pt-12 pb-20 md:pt-24 md:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Availability Pill (Open for Jobs & Internships) -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700/60 text-xs text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm">
+              <span class="pulse-indicator"></span>
+              <span>Open for Full-Time Jobs & Internships (SDE / AI & ML)</span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="space-y-2">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Hi, I'm <span class="gradient-text">Abhijeet Takale</span>
+              </h1>
+              <div class="text-xl sm:text-2xl font-mono font-medium text-slate-700 dark:text-slate-300 flex items-center flex-wrap gap-2">
+                <span>Specializing in</span>
+                <span id="typewriter-text" class="text-cyan-600 dark:text-cyan-400 font-semibold border-r-2 border-cyan-500 pr-1"></span>
+              </div>
+            </div>
+
+            <!-- Brief Hook -->
+            <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+              B.Tech CSE (AI & ML) student at <strong class="text-slate-900 dark:text-white font-bold">VIT Pune</strong> (CGPA 8.92/10). I engineer high-reliability <strong class="text-indigo-400">LLM agents</strong>, robust <strong class="text-cyan-400">Python/Go backends</strong>, and state-of-the-art <strong class="text-emerald-400">Graph Neural Networks</strong>. Proven expertise in boosting valid LLM code synthesis from 31% to 84%, cutting prediction errors by 46.5%, and co-authoring published research in IEEE Xplore and SSRN.
+            </p>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#projects" class="btn-primary">
+                <i class="fas fa-layer-group"></i> Explore Projects
+              </a>
+              <a href="assets/Abhijeet_Takale_Resume.pdf" download="Abhijeet_Takale_Resume.pdf" class="btn-secondary">
+                <i class="fas fa-download"></i> Download Resume
+              </a>
+              <a href="#contact" class="btn-secondary">
+                <i class="fas fa-paper-plane"></i> Get In Touch
+              </a>
+            </div>
+
+            <!-- Social & Platform Links -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center gap-3">
+              <span class="text-xs uppercase font-mono tracking-wider text-slate-400 mr-2">Profiles:</span>
+              
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/abhi-takale/" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-blue-500 hover:text-white" title="LinkedIn Profile">
+                <i class="fab fa-linkedin text-blue-400 text-sm"></i> LinkedIn
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-purple-500 hover:text-white" title="GitHub Profile">
+                <i class="fab fa-github text-purple-400 text-sm"></i> GitHub
+              </a>
+
+              <!-- LeetCode -->
+              <a href="https://leetcode.com/u/rimuri/" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-amber-500 hover:text-white" title="LeetCode Profile (rimuri)">
+                <i class="fas fa-code text-amber-400 text-sm"></i> LeetCode: rimuri
+              </a>
+
+              <!-- Email Direct -->
+              <a href="mailto:abhijeettakale65@gmail.com" class="tech-tag hover:border-emerald-500 hover:text-white" title="Email Abhijeet">
+                <i class="fas fa-envelope text-emerald-400 text-sm"></i> abhijeettakale65@gmail.com
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Image Column -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-sm sm:max-w-md">
+              
+              <!-- Subtle Ambient Glow Behind Card -->
+              <div class="absolute -inset-4 bg-gradient-to-r from-blue-600/30 via-indigo-600/20 to-cyan-500/30 rounded-3xl blur-2xl opacity-60"></div>
+
+              <!-- Profile Card Container -->
+              <div class="profile-frame relative bg-slate-900 border border-slate-700/80 p-3">
+                <div class="overflow-hidden rounded-2xl relative aspect-[3/4] bg-slate-950">
+                  <img src="assets/profile.jpg" alt="Abhijeet Rajendra Takale" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                  
+                  <!-- Bottom Overlay Gradient -->
+                  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col justify-end p-4">
+                    <span class="text-white font-bold text-lg leading-tight">Abhijeet Rajendra Takale</span>
+                    <span class="text-xs text-indigo-300 font-mono">B.Tech CSE (AI & ML) • VIT Pune</span>
+                  </div>
+                </div>
+
+                <!-- Floating Micro Badges -->
+                <div class="absolute -top-3 -right-3 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-indigo-500/50 shadow-lg text-xs font-semibold text-indigo-300 flex items-center gap-1.5 animate-float">
+                  <i class="fas fa-graduation-cap text-indigo-400"></i> CGPA 8.92 / 10
+                </div>
+
+                <div class="absolute -bottom-3 -left-3 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-cyan-500/50 shadow-lg text-xs font-semibold text-cyan-300 flex items-center gap-1.5 animate-float" style="animation-delay: 2s;">
+                  <i class="fas fa-microchip text-cyan-400"></i> LLM Agents & GNNs
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         KEY METRICS & HIGHLIGHTS STATS BAR
+    ======================================================== -->
+    <section id="stats-section" class="py-12 border-y border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          
+          <!-- Stat 1 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white counter-val" data-target="8.92" data-decimal="2">0.00</div>
+            <div class="text-xs text-indigo-400 font-mono mt-1 font-semibold">CGPA / 10</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">VIT Pune (CSE AI&ML)</div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white counter-val" data-target="84" data-suffix="%">0%</div>
+            <div class="text-xs text-cyan-400 font-mono mt-1 font-semibold">Valid LLM Output</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Jump from 31% via AST</div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white counter-val" data-target="46.5" data-decimal="1" data-suffix="%">0%</div>
+            <div class="text-xs text-emerald-400 font-mono mt-1 font-semibold">GNN Error Cut</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">MAE 0.58 ➔ 0.31 mJ</div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white counter-val" data-target="97.4" data-decimal="1" data-suffix="%">0%</div>
+            <div class="text-xs text-purple-400 font-mono mt-1 font-semibold">Detection Accuracy</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">0.991 AUC Multi-Model</div>
+          </div>
+
+          <!-- Stat 5 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white counter-val" data-target="2" data-suffix="+">0</div>
+            <div class="text-xs text-amber-400 font-mono mt-1 font-semibold">Research Papers</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">IEEE Xplore & SSRN</div>
+          </div>
+
+          <!-- Stat 6 -->
+          <div class="stat-box">
+            <div class="text-3xl font-extrabold text-slate-900 dark:text-white">Top 50</div>
+            <div class="text-xs text-rose-400 font-mono mt-1 font-semibold">SIH 2025</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Smart India Hackathon</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         ABOUT ME & DOMAINS OF EXPERTISE
+    ======================================================== -->
+    <section id="about" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-400 font-mono uppercase tracking-wider">
+            Engineering Philosophy
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Transforming Complex AI into <span class="gradient-text">Resilient Production Software</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            I don't just prompt models — I engineer closed-loop validation harnesses, benchmark system latencies, build fault-tolerant backend architectures, and ground machine learning in peer-reviewed scientific rigor.
+          </p>
+        </div>
+
+        <!-- 4 Pillars Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Pillar 1 -->
+          <div class="glass-panel p-6 space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">LLM Agents & RAG</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Engineering deterministic structured outputs, AST-level syntax checking, multi-agent closed loops, vector embeddings, and rigorous ablation testing to prevent hallucinations.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="glass-panel p-6 space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Resilient Backends</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Writing production Go and Python microservices, implementing circuit breakers, PostgreSQL state persistence, durable replay queues, and cryptographic Merkle trees.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="glass-panel p-6 space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Graph Neural Networks</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Constructing Tree-sitter code graph representations, GraphSAGE and Relational Graph Attention Networks (RGAT) with PyTorch Geometric for structural prediction.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="glass-panel p-6 space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cyber-Defense & RL</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Deploying multi-modal sequential models (CNN-BiLSTM, ST-Graph-BERT) combined with Proximal Policy Optimization (PPO) reinforcement learning for sub-400ms threat containment.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Narrative Summary Box -->
+        <div class="glass-panel p-8 rounded-2xl border border-slate-700/60 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Academic Journey & Background</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Currently pursuing my B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning) at the prestigious <strong>Vishwakarma Institute of Technology (VIT), Pune</strong> with an outstanding <strong>CGPA of 8.92 / 10</strong> (Graduation: 2027). Co-author of research papers on LLM agents, deep learning, and OCR. Fluent in English, Hindi, and Marathi.
+            </p>
+          </div>
+          <div class="flex-shrink-0">
+            <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <i class="fab fa-github"></i> Explore GitHub Work
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         FEATURED PROJECTS SECTION
+    ======================================================== -->
+    <section id="projects" class="py-20 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header & Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-400 font-mono uppercase tracking-wider">
+              Selected Works
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+              Featured <span class="gradient-text">Engineering Projects</span>
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              Battle-tested projects combining agentic AI, graph theory, high-availability distributed systems, and real-time profiling.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-indigo-600 text-white border-indigo-500" data-filter="all">
+              All Projects
+            </button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700/60 hover:text-indigo-600 dark:hover:text-white" data-filter="ai">
+              AI & LLM Agents
+            </button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700/60 hover:text-indigo-600 dark:hover:text-white" data-filter="backend">
+              Backend & Systems
+            </button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700/60 hover:text-indigo-600 dark:hover:text-white" data-filter="research">
+              Research & Security
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- PROJECT 1: Eco-Logic -->
+          <div class="project-card glass-panel flex flex-col justify-between overflow-hidden group" data-category="ai">
+            <div class="p-6 space-y-4">
+              <!-- Header Badges -->
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold">
+                  AI Optimization Agent
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Python • Groq • GNN</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors">
+                Eco-Logic: LLM + GNN Agent for Energy-Aware Code Refactoring
+              </h3>
+
+              <!-- Description -->
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Autonomous closed-loop agent pipeline that refactors polyglot codebases (C++, Python, C#, Java) to maximize energy efficiency and minimize runtime.
+              </p>
+
+              <!-- Metrics List -->
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Valid Code Synthesis:</span>
+                  <span class="font-bold text-emerald-400">31% ➔ 84% (AST validation)</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Energy Prediction Error:</span>
+                  <span class="font-bold text-cyan-400">-46.5% MAE via GraphSAGE</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Avg Energy Reduction:</span>
+                  <span class="font-bold text-indigo-400">23.0% in 4.3 seconds</span>
+                </div>
+              </div>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Groq API</span>
+                <span class="tech-tag">PyTorch Geometric</span>
+                <span class="tech-tag">Tree-sitter AST</span>
+                <span class="tech-tag">GraphSAGE</span>
+                <span class="tech-tag">Streamlit</span>
+              </div>
+            </div>
+
+            <!-- Footer / Actions -->
+            <div class="p-6 pt-0 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 mt-4 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5" data-project="ecologic">
+                <i class="fas fa-diagram-project"></i> View Architecture & Insights
+              </button>
+              <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm" title="GitHub Code">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Resilient Payment Routing -->
+          <div class="project-card glass-panel flex flex-col justify-between overflow-hidden group" data-category="backend">
+            <div class="p-6 space-y-4">
+              <!-- Header Badges -->
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono font-semibold">
+                  Fintech Distributed Backend
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Go • PostgreSQL</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-400 transition-colors">
+                Resilient Payment Routing Platform
+              </h3>
+
+              <!-- Description -->
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                High-availability payment infrastructure designed to maintain continuous transaction flow through banking outages, network partitions, and latency spikes.
+              </p>
+
+              <!-- Metrics List -->
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Shipped Backend PRs:</span>
+                  <span class="font-bold text-blue-400">8 Feature Pull Requests</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Fault Tolerance:</span>
+                  <span class="font-bold text-cyan-400">Circuit Breaker & Safe Replay</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Data Integrity:</span>
+                  <span class="font-bold text-emerald-400">Merkle-Tree Cryptographic Proofs</span>
+                </div>
+              </div>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="tech-tag">Go (Golang)</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">REST APIs</span>
+                <span class="tech-tag">Circuit Breaker</span>
+                <span class="tech-tag">go test</span>
+              </div>
+            </div>
+
+            <!-- Footer / Actions -->
+            <div class="p-6 pt-0 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 mt-4 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1.5" data-project="payment">
+                <i class="fas fa-diagram-project"></i> View Architecture & Insights
+              </button>
+              <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm" title="GitHub Code">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: Quad-Layer Industrial Cyber-Defense -->
+          <div class="project-card glass-panel flex flex-col justify-between overflow-hidden group" data-category="research ai">
+            <div class="p-6 space-y-4">
+              <!-- Header Badges -->
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-mono font-semibold">
+                  Co-Authored Research Paper
+                </span>
+                <span class="text-xs text-slate-400 font-mono">IEEE • PyTorch</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors">
+                Quad-Layer Industrial Cyber-Defense Framework
+              </h3>
+
+              <!-- Description -->
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Multi-modal threat containment framework coordinating four deep neural architectures with reinforcement learning to defend industrial networks.
+              </p>
+
+              <!-- Metrics List -->
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Detection Accuracy:</span>
+                  <span class="font-bold text-purple-400">97.4% (0.991 AUC, 98.3% Recall)</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">False-Positive Alerts:</span>
+                  <span class="font-bold text-emerald-400">Reduced by 68% (Meta-Fusion)</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                  <span class="text-slate-400">Mitigation Response:</span>
+                  <span class="font-bold text-cyan-400">&lt; 400 ms via PPO RL Agent</span>
+                </div>
+              </div>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">BERT</span>
+                <span class="tech-tag">BiLSTM</span>
+                <span class="tech-tag">GNN (RGAT)</span>
+                <span class="tech-tag">PPO RL</span>
+              </div>
+            </div>
+
+            <!-- Footer / Actions -->
+            <div class="p-6 pt-0 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 mt-4 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1.5" data-project="cyber">
+                <i class="fas fa-diagram-project"></i> View Architecture & Insights
+              </button>
+              <div class="flex items-center gap-2">
+                <a href="https://ieeexplore.ieee.org/document/11663752" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm" title="IEEE Xplore">
+                  <i class="fas fa-book-open"></i>
+                </a>
+                <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875882" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm" title="SSRN Paper">
+                  <i class="fas fa-file-pdf"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         RESEARCH & PUBLICATIONS SECTION
+    ======================================================== -->
+    <section id="research" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/25 text-xs text-purple-400 font-mono uppercase tracking-wider">
+            Academic Contributions
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Research & <span class="gradient-text">Publications</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Advancing the state of LLM agents, deep sequential learning, optical character recognition, and industrial cyber-defense.
+          </p>
+        </div>
+
+        <!-- Publications Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- IEEE Publication -->
+          <div class="glass-panel p-8 flex flex-col justify-between border-l-4 border-l-blue-500 space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold font-mono">
+                  IEEE Xplore Indexed
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Doc ID: 11663752</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                Quad-Layer Industrial Cyber-Defense: Multi-Modal Detection & Sub-Second Autonomous RL Containment
+              </h3>
+
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Co-authored research formulating a 4-tier heterogeneous architecture uniting CNN-BiLSTM, ST-Graph-BERT, LSTM Autoencoders, and RGAT over topology and hardware telemetry, delivering 97.4% detection accuracy and 400ms PPO RL containment.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="tech-tag">Deep Learning</span>
+                <span class="tech-tag">Graph Neural Networks</span>
+                <span class="tech-tag">Reinforcement Learning</span>
+                <span class="tech-tag">Industrial IoT</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://ieeexplore.ieee.org/document/11663752" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs w-full sm:w-auto">
+                <i class="fas fa-external-link-alt"></i> View Paper on IEEE Xplore
+              </a>
+            </div>
+          </div>
+
+          <!-- SSRN Publication -->
+          <div class="glass-panel p-8 flex flex-col justify-between border-l-4 border-l-amber-500 space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold font-mono">
+                  SSRN Elsevier Indexed
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Abstract ID: 5875882</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                Autonomous LLM Agent Architectures & Advanced OCR Pipeline Benchmarking
+              </h3>
+
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Co-authored research examining agentic prompt engineering, multi-turn tool grounding, optical character recognition fidelity, and ablation paradigms for high-concurrency document processing.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="tech-tag">LLM Agents</span>
+                <span class="tech-tag">Optical Character Recognition</span>
+                <span class="tech-tag">Output Validation</span>
+                <span class="tech-tag">Ablation Studies</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875882" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs w-full sm:w-auto" style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);">
+                <i class="fas fa-external-link-alt"></i> Read Publication on SSRN
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VERIFIED CERTIFICATIONS SECTION (ALL REAL LINKS)
+    ======================================================== -->
+    <section id="certifications" class="py-20 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-400 font-mono uppercase tracking-wider">
+            Verified Credentials
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Certifications & <span class="gradient-emerald">Specializations</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Directly verified certifications spanning Data Analytics, Cloud Computing, Software Engineering, AI Agents, and Prompt Engineering.
+          </p>
+        </div>
+
+        <!-- Certifications Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Cert 1: Google Data Analytics -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400 text-xs font-mono font-medium">
+                  Coursera Professional
+                </span>
+                <i class="fab fa-google text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Google Data Analytics</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Comprehensive professional certificate in data cleaning, SQL query optimization, analysis, statistical visualization, and R programming.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.coursera.org/account/accomplishments/professional-cert/UJ2TBG6J4QMI?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-indigo-400"></i> Verify Credential
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 2: Introduction to Cloud Computing -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-mono font-medium">
+                  Coursera Verified
+                </span>
+                <i class="fas fa-cloud text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Introduction to Cloud Computing</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Foundations of cloud infrastructure, virtualization, IaaS/PaaS/SaaS architectures, microservices, and serverless computing.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.coursera.org/account/accomplishments/verify/KVSPA3H0V2AI?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-cyan-400"></i> Verify Credential
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 3: Introduction to Software Engineering -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 text-xs font-mono font-medium">
+                  Coursera Verified
+                </span>
+                <i class="fas fa-code-branch text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Introduction to Software Engineering</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Software development lifecycle (SDLC), design patterns, modular architecture, Git version control workflows, and unit testing paradigms.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.coursera.org/account/accomplishments/verify/BZHSR5TS95VE?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-indigo-400"></i> Verify Credential
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 4: ReactJS Foundation -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-mono font-medium">
+                  Frontend Mastery
+                </span>
+                <i class="fab fa-react text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">ReactJS Foundation</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Component lifecycle, state management, hooks (useState, useEffect, useMemo), virtual DOM reconciliation, and responsive modern UI building.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://drive.google.com/file/d/1USFTQV2HrKBOnpzuPDvFUZyodtsieKHz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-cyan-400"></i> View Certificate
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 5: AI Agents At Work -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400 text-xs font-mono font-medium">
+                  LinkedIn Learning
+                </span>
+                <i class="fab fa-linkedin text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">AI Agents At Work</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Autonomous agent architectures, tool execution orchestration, multi-agent collaboration patterns, and production system integration.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.linkedin.com/learning/certificates/04b2d14cd9b2f35b5cc5b346b093476e3521a8285cba7d28d0836c453fac0a5f?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-purple-400"></i> Verify Credential
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 6: Prompt Writing -->
+          <div class="cert-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-mono font-medium">
+                  LinkedIn Learning
+                </span>
+                <i class="fas fa-terminal text-slate-400 text-base"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Prompt Writing</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Structured prompting strategies, chain-of-thought, few-shot conditioning, constrained grammar generation, and temperature optimization.
+              </p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.linkedin.com/learning/certificates/83f2acc44a6e506c65cbcf860a00dd437c5af85763e048455f7561c2e7bc0e90?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-xs py-2 justify-center">
+                <i class="fas fa-certificate text-emerald-400"></i> Verify Credential
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         TECHNICAL SKILLS MATRIX SECTION
+    ======================================================== -->
+    <section id="skills" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-400 font-mono uppercase tracking-wider">
+            Toolbox & Competencies
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Technical <span class="gradient-text">Skills Matrix</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Carefully curated tools and technologies practiced across real-world projects and academic research.
+          </p>
+        </div>
+
+        <!-- 5 Domain Skill Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Category 1: LLMs & Agents -->
+          <div class="glass-panel p-6 space-y-4">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="w-9 h-9 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">LLMs & Agentic AI</h3>
+                <span class="text-xs text-slate-400 font-mono">Autonomous Workflows</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> LLM Prompting</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Structured Outputs</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Output Validation (AST/Regex)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Tool Use</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Agentic Workflows</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> LangChain</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> RAG & Vector Embeddings</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> LLM Evaluation & Ablation</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Groq API</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Backend & APIs -->
+          <div class="glass-panel p-6 space-y-4">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="w-9 h-9 rounded-lg bg-cyan-500/15 flex items-center justify-center text-cyan-400">
+                <i class="fas fa-cubes"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Backend & APIs</h3>
+                <span class="text-xs text-slate-400 font-mono">Distributed & Resilient</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Python Backends</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Go (Golang)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> RESTful APIs</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> API Integration (LLM & Maps)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Streamlit Apps</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Role-Based Access Control (RBAC)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Automated Testing (go test)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Circuit Breaker Pattern</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Machine Learning & GNNs -->
+          <div class="glass-panel p-6 space-y-4">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">ML, Ranking & GNNs</h3>
+                <span class="text-xs text-slate-400 font-mono">Deep Learning & Research</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> PyTorch</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> PyTorch Geometric</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> GraphSAGE & RGAT</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> TensorFlow</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Scikit-Learn</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Random Forest Baselines</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> BERT & BiLSTM</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> PPO Reinforcement Learning</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Model Evaluation (MAE, F1, AUC)</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Databases & Storage -->
+          <div class="glass-panel p-6 space-y-4">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="w-9 h-9 rounded-lg bg-purple-500/15 flex items-center justify-center text-purple-400">
+                <i class="fas fa-database"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Databases & Data</h3>
+                <span class="text-xs text-slate-400 font-mono">Relational & Analytical</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> SQL</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> PostgreSQL (Schema Design)</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Query Optimization</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> JDBC</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Pandas</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> NumPy</span>
+              <span class="tech-tag"><i class="fas fa-check text-xs"></i> Merkle Tree Verification</span>
+            </div>
+          </div>
+
+          <!-- Category 5: Languages & Developer Tools -->
+          <div class="glass-panel p-6 space-y-4 md:col-span-2 lg:col-span-2">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-400">
+                <i class="fas fa-code"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Languages & Developer Tools</h3>
+                <span class="text-xs text-slate-400 font-mono">Core Toolchain</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-python text-yellow-400"></i> Python</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-golang text-cyan-400"></i> Go (Golang)</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-java text-orange-400"></i> Java</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fas fa-terminal text-blue-400"></i> C++</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-js text-yellow-300"></i> JavaScript</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fas fa-shield text-blue-400"></i> TypeScript</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-git-alt text-red-400"></i> Git & GitHub</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fas fa-code-pull-request text-purple-400"></i> Pull Requests / Code Review</span>
+              <span class="tech-tag font-semibold text-white bg-indigo-500/20"><i class="fab fa-linux text-slate-200"></i> Linux Environment</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         EDUCATION & ACHIEVEMENTS SECTION
+    ======================================================== -->
+    <section id="education" class="py-20 border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-400 font-mono uppercase tracking-wider">
+            Academic Track & Impact
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Education & <span class="gradient-text">Honors</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Strong academic foundations combined with national-level hackathon recognition and community contribution.
+          </p>
+        </div>
+
+        <!-- Timeline / Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Column 1: Education Timeline -->
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fas fa-graduation-cap text-indigo-400"></i> Formal Education
+            </h3>
+
+            <!-- Entry 1: VIT Pune -->
+            <div class="glass-panel p-6 border-l-4 border-l-indigo-500 space-y-2">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-mono font-semibold text-indigo-400">2023 – Expected 2027</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold">CGPA: 8.92 / 10</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white">Vishwakarma Institute of Technology (VIT), Pune</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                B.Tech in Computer Science & Engineering (Artificial Intelligence & Machine Learning)
+              </p>
+              <p class="text-xs text-slate-400 pt-1">
+                Relevant Coursework: Data Structures & Algorithms, LLM Architectures, Deep Learning, Operating Systems, Database Management Systems, Distributed Computing.
+              </p>
+            </div>
+
+            <!-- Entry 2: 12th -->
+            <div class="glass-panel p-6 border-l-4 border-l-cyan-500 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-semibold text-cyan-400">2023</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-bold">Score: 79.33%</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 dark:text-white">Shri Shivaji Vidyamandir & Kanishtha Mahavidyalay, Pune</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">12th Standard Higher Secondary Certificate (MSBSHSE)</p>
+            </div>
+
+            <!-- Entry 3: 10th -->
+            <div class="glass-panel p-6 border-l-4 border-l-slate-600 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-semibold text-slate-400">2021</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 text-xs font-bold">Score: 81.80%</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 dark:text-white">Mastermind English Medium High School, Pune</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">10th Standard Secondary School Certificate (MSBSHSE)</p>
+            </div>
+          </div>
+
+          <!-- Column 2: Hackathons, Community & Languages -->
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fas fa-trophy text-amber-400"></i> Competitions & Community
+            </h3>
+
+            <!-- Achievement 1: SIH -->
+            <div class="glass-panel p-6 border-l-4 border-l-amber-500 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-semibold text-amber-400">National Hackathon</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">Top 50 Teams</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white">Smart India Hackathon (SIH) 2025</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Selected among the top 50 teams in the internal college evaluation round at VIT Pune for designing innovative, scalable technical solutions for nationwide challenges.
+              </p>
+            </div>
+
+            <!-- Achievement 2: Volunteering -->
+            <div class="glass-panel p-6 border-l-4 border-l-emerald-500 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-semibold text-emerald-400">Social Responsibility</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold">Volunteering</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white">Digital Literacy Community Educator</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Volunteered to teach essential digital skills, computer basics, and internet literacy to school students and senior citizens in Pune, helping bridge the generational digital divide.
+              </p>
+            </div>
+
+            <!-- Achievement 3: Spoken Languages -->
+            <div class="glass-panel p-6 border-l-4 border-l-purple-500 space-y-3">
+              <h4 class="text-base font-bold text-slate-900 dark:text-white">Languages Spoken</h4>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                  <div class="font-bold text-white">English</div>
+                  <div class="text-slate-400">Professional</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                  <div class="font-bold text-white">Hindi</div>
+                  <div class="text-slate-400">Fluent</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                  <div class="font-bold text-white">Marathi</div>
+                  <div class="text-slate-400">Native</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         CONTACT & GET IN TOUCH SECTION
+    ======================================================== -->
+    <section id="contact" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-400 font-mono uppercase tracking-wider">
+            Let's Collaborate
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Get In <span class="gradient-text">Touch</span>
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Whether you have an exciting software engineering role, an AI/ML research opportunity, or want to discuss LLM agent architectures, feel free to reach out!
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Email Card with 1-Click Copy -->
+          <div class="glass-panel p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 font-mono uppercase tracking-wider">Email Address</span>
+                <div class="text-sm font-bold text-slate-900 dark:text-white break-all mt-1">abhijeettakale65@gmail.com</div>
+              </div>
+            </div>
+            <div class="pt-2 flex items-center gap-2">
+              <button class="copy-btn btn-secondary text-xs py-1.5 px-3 w-full justify-center" data-copy="abhijeettakale65@gmail.com" data-label="Email" title="Copy Email">
+                <i class="far fa-copy mr-1"></i> Copy Email
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone Card with 1-Click Copy -->
+          <div class="glass-panel p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 font-mono uppercase tracking-wider">Phone Number</span>
+                <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">+91-8080276101</div>
+              </div>
+            </div>
+            <div class="pt-2 flex items-center gap-2">
+              <button class="copy-btn btn-secondary text-xs py-1.5 px-3 w-full justify-center" data-copy="+918080276101" data-label="Phone" title="Copy Phone Number">
+                <i class="far fa-copy mr-1"></i> Copy Phone
+              </button>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="glass-panel p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 font-mono uppercase tracking-wider">Location</span>
+                <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">Pune, Maharashtra</div>
+                <div class="text-xs text-slate-400">PIN: 411061, India</div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <span class="pulse-indicator"></span> Open to Roles & Collaborations
+              </span>
+            </div>
+          </div>
+
+          <!-- Download Resume Card -->
+          <div class="glass-panel p-6 flex flex-col justify-between space-y-4 bg-gradient-to-br from-indigo-950/40 via-slate-900 to-slate-900 border-indigo-500/40">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div>
+                <span class="text-xs text-indigo-300 font-mono uppercase tracking-wider">Curriculum Vitae</span>
+                <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">Official Resume</div>
+                <div class="text-xs text-slate-400">PDF • 323 KB</div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="assets/Abhijeet_Takale_Resume.pdf" download="Abhijeet_Takale_Resume.pdf" class="btn-primary w-full text-center text-xs py-2">
+                <i class="fas fa-download mr-1"></i> Download PDF
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Social Profiles Banner -->
+        <div class="max-w-5xl mx-auto p-6 rounded-2xl glass-panel flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-lg">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Connect Across Platforms</h4>
+              <p class="text-xs text-slate-400">Active on LinkedIn, GitHub, and LeetCode</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://www.linkedin.com/in/abhi-takale/" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-blue-500 hover:text-white py-1.5 px-3">
+              <i class="fab fa-linkedin text-blue-400 text-sm"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-purple-500 hover:text-white py-1.5 px-3">
+              <i class="fab fa-github text-purple-400 text-sm"></i> GitHub
+            </a>
+            <a href="https://leetcode.com/u/rimuri/" target="_blank" rel="noopener noreferrer" class="tech-tag hover:border-amber-500 hover:text-white py-1.5 px-3">
+              <i class="fas fa-code text-amber-400 text-sm"></i> LeetCode
+            </a>
+            <a href="mailto:abhijeettakale65@gmail.com" class="tech-tag hover:border-emerald-500 hover:text-white py-1.5 px-3">
+              <i class="fas fa-paper-plane text-emerald-400 text-sm"></i> Direct Email
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================
+       FOOTER
+  ======================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-200 dark:border-slate-800/80 py-10 bg-slate-950/80 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">
+          AT
+        </div>
+        <div class="text-xs text-slate-400">
+          © 2026 Abhijeet Rajendra Takale. Designed with precision & modern web standards.
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-slate-400 text-base">
+        <a href="https://www.linkedin.com/in/abhi-takale/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors" title="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/Abhiakhi1" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors" title="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://leetcode.com/u/rimuri/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors" title="LeetCode">
+          <i class="fas fa-code"></i>
+        </a>
+        <a href="mailto:abhijeettakale65@gmail.com" class="hover:text-indigo-400 transition-colors" title="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="#hero" class="hover:text-white transition-colors text-xs font-mono ml-3 border border-slate-700 px-2 py-1 rounded">
+          <i class="fas fa-arrow-up"></i> Top
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ========================================================
+       PROJECT DEEP-DIVE MODAL
+  ======================================================== -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-content p-6 sm:p-8 space-y-6">
+      
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400 text-xs font-mono font-semibold"></span>
+          <h3 id="modal-title" class="text-2xl font-bold text-white mt-1.5"></h3>
+        </div>
+        <button id="modal-close" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">Overview</h4>
+          <p id="modal-overview" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mt-1"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">Technology Stack</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">Key Engineering Innovations & Metrics</h4>
+          <ul id="modal-achievements" class="space-y-2 mt-2"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">Architecture Pipeline</h4>
+          <div id="modal-architecture" class="mt-2"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div id="modal-links" class="flex flex-wrap items-center gap-3"></div>
+        <button onclick="document.getElementById('modal-close').click()" class="btn-secondary text-xs py-2 px-3.5">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-notice" class="toast-notice"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
