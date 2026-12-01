@@ -325,22 +325,31 @@ html {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(8px);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: min(4vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  color: inherit;
 }
 
-.modal-backdrop.active {
-  opacity: 1;
-  pointer-events: auto;
-}
+.modal-backdrop[open] { display: grid; place-items: center; }
+.modal-backdrop:not([open]), .project-card[hidden] { display: none; }
+.modal-backdrop::backdrop { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px); }
+
+.filter-btn[aria-pressed="true"] { background: #4f46e5; border-color: #6366f1; color: white; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.project-action { color: var(--accent-indigo); font-size: 0.875rem; font-weight: 600; }
+.project-action:hover { text-decoration: underline; }
+.project-badge, .test-result { display: inline-block; border-radius: 0.5rem; padding: 0.4rem 0.75rem; font: 600 0.825rem var(--font-mono); }
+.project-badge { color: #3730a3; background: #e0e7ff; }
+.test-result { color: #065f46; background: #d1fae5; }
+[data-theme="dark"] .project-badge { color: #c7d2fe; background: #312e81; }
+[data-theme="dark"] .test-result { color: #a7f3d0; background: #064e3b; }
+:focus-visible { outline: 3px solid #6366f1; outline-offset: 3px; }
 
 .modal-content {
   background: var(--bg-secondary);
@@ -351,17 +360,13 @@ html {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3);
-  transform: translateY(20px) scale(0.97);
-  transition: transform 0.25s ease;
+  overscroll-behavior: contain;
 }
 
 [data-theme="dark"] .modal-content {
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
 }
 
-.modal-backdrop.active .modal-content {
-  transform: translateY(0) scale(1);
-}
 
 /* Toast message */
 .toast-notice {

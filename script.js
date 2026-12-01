@@ -5,7 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initParticles();
-  initTypewriter();
   initTheme();
   initScrollSpy();
   initStatsCounter();
@@ -118,51 +117,6 @@ function initParticles() {
     requestAnimationFrame(animate);
   }
   animate();
-}
-
-/* ============================================================
-   2. Dynamic Typewriter Effect
-============================================================ */
-function initTypewriter() {
-  const target = document.getElementById('typewriter-text');
-  if (!target) return;
-
-  const words = [
-    "Software Engineer",
-    "LLM Agents & RAG Specialist",
-    "Python & Go Backend Architect",
-    "AI & Machine Learning Researcher"
-  ];
-  let wordIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 100;
-
-  function type() {
-    const currentWord = words[wordIndex];
-
-    if (isDeleting) {
-      target.textContent = currentWord.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 50;
-    } else {
-      target.textContent = currentWord.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 100;
-    }
-
-    if (!isDeleting && charIndex === currentWord.length) {
-      isDeleting = true;
-      typingSpeed = 1800; // Pause at full word
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      typingSpeed = 400; // Pause before next word
-    }
-
-    setTimeout(type, typingSpeed);
-  }
-  type();
 }
 
 /* ============================================================
@@ -284,29 +238,14 @@ function initProjectFilters() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
-        b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-500');
-        b.classList.add('bg-slate-800/60', 'text-slate-300', 'border-slate-700/60');
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-      btn.classList.remove('bg-slate-800/60', 'text-slate-300', 'border-slate-700/60');
-      btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-500');
 
       const filter = btn.getAttribute('data-filter');
 
       projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category.includes(filter)) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(15px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 250);
-        }
+        const categories = card.dataset.category.split(' ');
+        card.hidden = filter !== 'all' && !categories.includes(filter);
       });
     });
   });
@@ -337,32 +276,69 @@ const projectDetails = {
         <div>5. Pareto Frontier Optimization ➔ Streamlit Dashboard UI</div>
       </div>
     `,
-    links: [
-      { text: "View GitHub Repo", url: "https://github.com/Abhiakhi1", icon: "fab fa-github" }
-    ]
+    links: []
   },
   payment: {
-    title: "Resilient Payment Routing Platform",
-    badge: "Distributed Systems & Fintech",
-    stack: ["Go (Golang)", "PostgreSQL", "TypeScript", "REST APIs", "Circuit Breakers", "Merkle Trees", "go test"],
-    overview: "A mission-critical financial backend architected to guarantee uninterrupted payment execution, transactional integrity, and automated failover during banking downtime or network partitions.",
-    achievements: [
-      "Shipped 8 production backend feature pull requests by designing normalized PostgreSQL schemas for bank health samples and state-transition history, exposed via role-restricted REST endpoints.",
-      "Designed and implemented a finite state-machine Circuit Breaker (CLOSED / OPEN / HALF_OPEN) with exponential backoff recovery, adaptive dynamic routing, and an offline durable payment queue with safe, idempotent replay.",
-      "Protected data integrity and release quality with automated reconciliation persistence, Merkle-tree cryptographic proofs for transaction verification, and complete automated HTTP regression test suites using 'go test'."
+    "title": "TransactX — Adaptive and Fault-Tolerant Payment Infrastructure",
+    "badge": "Payment recovery",
+    "stack": [
+      "Go",
+      "PostgreSQL",
+      "TypeScript",
+      "IndexedDB"
     ],
-    architecture: `
-      <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/70 font-mono text-xs text-slate-800 dark:text-slate-300 space-y-2">
-        <div class="text-indigo-600 dark:text-indigo-400 font-bold">// High-Availability Routing Pipeline</div>
-        <div>1. Inbound Transaction ➔ Role-Restricted REST Endpoints (Go / HTTP)</div>
-        <div>2. Circuit Breaker Evaluation (CLOSED ➔ OPEN on failure spike)</div>
-        <div>3. Fallback Route / Durable Offline Queue with Idempotent Replay</div>
-        <div>4. State-Transition Persistence (PostgreSQL ACID storage)</div>
-        <div>5. Merkle Tree Cryptographic Verification ➔ Zero-Tampering Proof</div>
-      </div>
-    `,
-    links: [
-      { text: "GitHub Organization", url: "https://github.com/Abhiakhi1", icon: "fab fa-github" }
+    "overview": "When a connection drops, IndexedDB stores pending payments per user. When the connection returns, replay resumes with the same idempotency keys to prevent duplicate processing.",
+    "achievements": [
+      "Release verification — 97/97 frontend tests passed.",
+      "Go REST endpoints expose bank health and routing state stored in PostgreSQL."
+    ],
+    "architecture": "<p class=\"text-sm leading-relaxed\">On disconnect, save the payment in the current user’s IndexedDB queue. On reconnect, replay it with its original idempotency key so retries refer to the same payment.</p>",
+    "links": []
+  },
+  nexus: {
+    "title": "Nexus — AI-Assisted Incident Management",
+    "badge": "Incident response",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "overview": "A PagerDuty webhook triggers an incident. An operator can acknowledge it and review AI-assisted analysis and remediation recommendations in the dashboard.",
+    "achievements": [
+      "The dashboard tracks triggered, acknowledged and resolved incidents.",
+      "Operators can inspect the activity timeline alongside suggested remediation steps."
+    ],
+    "architecture": "<p class=\"text-sm leading-relaxed\">PagerDuty sends the webhook to the FastAPI backend. The Next.js dashboard surfaces the incident and its analysis, and PostgreSQL stores incident data.</p>",
+    "links": [
+      {
+        "text": "View Nexus code",
+        "url": "https://github.com/Abhiakhi1/Hackathon_project",
+        "icon": "fab fa-github"
+      }
+    ]
+  },
+  sports: {
+    "title": "Agentic Multi-Sport Performance Analytics",
+    "badge": "Sports video analysis",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "LLMs",
+      "YOLOv8"
+    ],
+    "overview": "For basketball, football and tennis, a first pass maps the match footage. A second pass examines key moments, combining video evidence with historical records and player data.",
+    "achievements": [
+      "Sport-specific analyzers handle basketball, football and tennis.",
+      "Streamlit dashboards support player comparisons. The baseline repository includes the analyzers, dashboards, player data and requirements.txt."
+    ],
+    "architecture": "<p class=\"text-sm leading-relaxed\">The first pass identifies key moments across the match. The second revisits those segments in detail. Historical records and player data provide context for interpreting performance.</p>",
+    "links": [
+      {
+        "text": "View baseline code",
+        "url": "https://github.com/Abhiakhi1/Multi-sport-Analysis-baseline",
+        "icon": "fab fa-github"
+      }
     ]
   },
   cyber: {
@@ -374,7 +350,7 @@ const projectDetails = {
       "Achieved 97.4% accuracy, 98.3% recall, and 0.991 AUC (massively outperforming the 88.2% network-only baseline) by orchestrating four heterogeneous detectors: CNN-BiLSTM, ST-Graph-BERT, LSTM autoencoder, and RGAT over network, sensor, topology, and hardware metrics.",
       "Slashed false-positive alerts by 68% through an innovative adaptive meta-learning fusion engine with a hardware-priority weight floor mechanism.",
       "Contained high-severity industrial security threats within 400 milliseconds via an autonomous Proximal Policy Optimization (PPO) reinforcement learning mitigation agent.",
-      "Research published and indexed in IEEE Xplore and SSRN repositories."
+      "The publication links below include the separate OCR study on SSRN."
     ],
     architecture: `
       <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/70 font-mono text-xs text-slate-800 dark:text-slate-300 space-y-2">
@@ -388,7 +364,7 @@ const projectDetails = {
     `,
     links: [
       { text: "IEEE Xplore Paper", url: "https://ieeexplore.ieee.org/document/11663752", icon: "fas fa-book-open" },
-      { text: "SSRN Publication", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875882", icon: "fas fa-file-alt" }
+      { text: "Read the Devanagari OCR paper", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875882", icon: "fas fa-file-alt" }
     ]
   }
 };
@@ -405,6 +381,7 @@ function initProjectModal() {
   const modalLinks = document.getElementById('modal-links');
 
   if (!modal) return;
+  let trigger;
 
   document.querySelectorAll('.open-modal-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -436,22 +413,20 @@ function initProjectModal() {
         </a>`
       ).join('');
 
-      modal.classList.add('active');
+      trigger = btn;
+      modal.showModal();
+      modal.querySelector('.modal-content').scrollTop = 0;
       document.body.style.overflow = 'hidden';
     });
   });
 
-  function closeModal() {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  modalClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+  modalClose.addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  modal.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    trigger?.focus();
   });
 }
 
